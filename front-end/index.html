@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubTracker - Examen</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: none; }
+        #dashboard { display: none; }
+        /* Verde muuuuy suave para lo pagado */
+        .sub-pagada {
+            background-color: rgba(25, 135, 84, 0.1) !important; /* Verde al 10% */
+            border-left: 5px solid #198754; /* Borde sólido para identificar rápido */
+        }
+
+        /* Rojo muuuuy suave para lo pendiente */
+        .sub-pendiente {
+            background-color: rgba(220, 53, 69, 0.08) !important; /* Rojo al 8% */
+            border-left: 5px solid #dc3545;
+        }
+
+        /* Pequeño ajuste para el icono de categoría */
+        .cat-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            width: 40px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-4">💰 SubTracker API</h1>
+
+    <!-- ===================== LOGIN ===================== -->
+    <div id="login-screen" class="text-center">
+        <div class="card p-5 mx-auto" style="max-width: 400px;">
+            <h3>Iniciar Sesión</h3>
+            <p class="text-muted">Ingresá con Google</p>
+            <button id="btnLogin" class="btn btn-danger w-100">
+                🚀 Login con Google
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <div id="dashboard">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 id="welcomeUser">Hola, Usuario</h4>
+            <button id="btnLogout" class="btn btn-outline-dark btn-sm">Salir</button>
+        </div>
+
+        <div class="alert alert-success text-center">
+            <strong>Dólar Blue Actual:</strong>
+            <span id="dolarPrice" class="fs-4">Cargando...</span>
+        </div>
+
+       <div class="card p-4 mb-4">
+            <h5 id="formTitle">➕ Nueva Suscripción</h5>
+
+            <form id="formSub">
+                <input type="hidden" id="editSubId" value="">
+                    <div class="col-md-12 mb-2">
+                        <label class="form-label">Categoría</label>
+                        <select class="form-select" id="svcCategory">
+                            <option value="1">🏠 General</option>
+                            <option value="2">🎬 Entretenimiento</option>
+                            <option value="3">💡 Servicios</option>
+                            <option value="4">🎓 Educación</option>
+                            <option value="5">💪 Salud/Deportes</option>
+                        </select>
+                    </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Servicio</label>
+                        <input type="text" class="form-control" id="svcName" placeholder="Ej: Netflix" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Monto</label>
+                        <input type="number" step="0.01" class="form-control" id="svcPrice" placeholder="0.00" required>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Moneda</label>
+                        <select class="form-select" id="svcCurrency">
+                            <option value="ARS" selected>🇦🇷 ARS</option>
+                            <option value="USD">🇺🇸 USD</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Frecuencia</label>
+                        <select class="form-select" id="svcFreq">
+                            <option value="MENSUAL" selected>Mensual</option>
+                            <option value="ANUAL">Anual</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label">Cuotas (Opcional)</label>
+                        <input type="number" class="form-control" id="svcCuotas" placeholder="Ej: 12">
+                    </div>
+
+                    <div class="col-md-4 d-flex align-items-end gap-2">
+                        <button type="submit" class="btn btn-primary w-100" id="btnSave">Guardar</button>
+                        <button type="button" class="btn btn-secondary" id="btnCancelEdit" style="display: none;">Cancelar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <h5>Mis Suscripciones</h5>
+        <ul id="subsList" class="list-group"></ul>
+
+    </div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+
+
+<script src="config.js"></script>         
+<script src="auth.js"></script>           
+<script src="subscriptions.js"></script> 
+
+</body>
+</html>
